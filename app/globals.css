@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --emerald: #34d399;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: #0a0a0a;
+  color: #e4e4e7;
+}
+
+@layer components {
+  /* Glassmorphism surface — keep the 1px 10%-white border for edge definition. */
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  /* Dark sections: never flat — always a subtle bottom-heavy gradient. */
+  .surface-dark {
+    background: linear-gradient(180deg, #18181b 0%, #000000 100%);
+  }
+  .label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .heading {
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+  }
+  /* Pill action button with nested circular icon. */
+  .btn-action {
+    @apply inline-flex items-center gap-3 rounded-full bg-white pl-6 pr-2 py-2 text-zinc-900 font-medium transition-transform duration-300;
+  }
+  .btn-action:hover {
+    transform: scale(1.05);
+  }
+  .btn-action .icon {
+    @apply flex h-10 w-10 items-center justify-center rounded-full bg-zinc-900 text-white transition-colors duration-300;
+  }
+  .btn-action:hover .icon {
+    background: #3f3f46;
+  }
+  .input {
+    @apply w-full rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition focus:border-emerald-400/60 focus:bg-white/[0.07];
+  }
+}
+
+/* Fixed grain overlay to add analog depth and prevent banding on dark sections. */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.15;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Thin custom scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
