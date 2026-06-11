@@ -13,6 +13,8 @@
 body {
   background: #0a0a0a;
   color: #e4e4e7;
+  /* Render native controls (select popups, date pickers, scrollbars) in dark mode. */
+  color-scheme: dark;
 }
 
 @layer components {
@@ -59,6 +61,21 @@ body {
   }
   .input {
     @apply w-full rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition focus:border-emerald-400/60 focus:bg-white/[0.07];
+  }
+  /* Custom-styled dropdown: hides the ugly native arrow and adds an on-theme chevron. */
+  .select {
+    @apply input appearance-none bg-no-repeat pr-10 cursor-pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-position: right 0.85rem center;
+    background-size: 1rem;
+  }
+  .select option {
+    background: #18181b;
+    color: #e4e4e7;
+  }
+  /* Segmented pill control (used for difficulty). */
+  .segment {
+    @apply flex-1 rounded-lg py-2 text-sm font-medium transition text-center;
   }
 }
 

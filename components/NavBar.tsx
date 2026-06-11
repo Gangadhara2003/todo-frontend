@@ -8,6 +8,7 @@ const links = [
   { href: "/today", label: "Today" },
   { href: "/quiz", label: "Quiz" },
   { href: "/archive", label: "Archive" },
+  { href: "/settings", label: "Settings" },
 ];
 
 export default function NavBar() {

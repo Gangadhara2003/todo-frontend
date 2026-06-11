@@ -185,21 +185,39 @@ function LeetCodeForm({ onCancel, onSaved }: { onCancel: () => void; onSaved: ()
   }
   return (
     <div className="mt-4 glass rounded-2xl p-5 grid gap-3 animate-fade-in-up">
-      <div className="grid sm:grid-cols-4 gap-3">
+      <div className="grid sm:grid-cols-3 gap-3">
         <input className="input" placeholder="Problem #" onChange={(e) => set("problemNumber", e.target.value)} />
         <input className="input sm:col-span-2" placeholder="Problem name *" onChange={(e) => set("problemName", e.target.value)} />
-        <select className="input" value={f.difficulty} onChange={(e) => set("difficulty", e.target.value)}>
-          <option>Easy</option>
-          <option>Medium</option>
-          <option>Hard</option>
-        </select>
+      </div>
+      <div>
+        <label className="label text-white/40">Difficulty</label>
+        <div className="mt-1.5 flex gap-2 rounded-xl bg-white/5 border border-white/10 p-1">
+          {(["Easy", "Medium", "Hard"] as const).map((d) => {
+            const active = f.difficulty === d;
+            const colors: Record<string, string> = {
+              Easy: "bg-emerald-400/20 text-emerald-400 ring-1 ring-emerald-400/40",
+              Medium: "bg-amber-400/20 text-amber-400 ring-1 ring-amber-400/40",
+              Hard: "bg-red-400/20 text-red-400 ring-1 ring-red-400/40",
+            };
+            return (
+              <button
+                key={d}
+                type="button"
+                onClick={() => set("difficulty", d)}
+                className={`segment ${active ? colors[d] : "text-white/50 hover:text-white"}`}
+              >
+                {d}
+              </button>
+            );
+          })}
+        </div>
       </div>
       <input className="input" placeholder="Problem URL" onChange={(e) => set("url", e.target.value)} />
       <input className="input" placeholder="Topic tags (comma separated: arrays, dp)" onChange={(e) => set("topicTags", e.target.value)} />
       <textarea className="input min-h-[90px]" placeholder="Full problem description / statement" onChange={(e) => set("description", e.target.value)} />
       <textarea className="input min-h-[70px]" placeholder="Your approach / intuition" onChange={(e) => set("approach", e.target.value)} />
       <div className="grid sm:grid-cols-4 gap-3">
-        <select className="input" value={f.language} onChange={(e) => set("language", e.target.value)}>
+        <select className="select" value={f.language} onChange={(e) => set("language", e.target.value)}>
           {["cpp", "python", "java", "javascript", "go", "rust"].map((l) => (
             <option key={l}>{l}</option>
           ))}
